@@ -37,15 +37,18 @@ section.tint{background:var(--paper-2)}
 
 /* header */
 header.top{position:sticky;top:0;z-index:20;background:rgba(245,242,234,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
-.nav{display:flex;align-items:center;gap:1.2rem;padding:.7rem 0}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand img{width:44px;height:44px;border-radius:3px;mix-blend-mode:multiply}
-.brand strong{font-family:var(--serif);font-size:1.15rem;display:block;line-height:1.1}
-.brand span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700}
+.nav{display:flex;align-items:center;gap:1.2rem;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+.brand img{width:104px;height:auto;mix-blend-mode:multiply;transition:width .2s}
+.brand strong{transition:font-size .2s}
+header.top.compact .brand img{width:58px}
+.brand strong{font-family:var(--serif);font-size:1.5rem;display:block;line-height:1.1}
+header.top.compact .brand strong{font-size:1.15rem}
+.brand span{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700}
 .nav ul{display:flex;gap:1.3rem;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{text-decoration:none;font-weight:600;font-size:.95rem}
 .nav ul a:hover{color:var(--red)}
-@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}.brand img{width:72px}header.top.compact .brand img{width:48px}.brand strong{font-size:1.2rem}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.25rem;border:2px solid var(--ink);border-radius:var(--radius);
@@ -66,7 +69,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(245,242,234,.94);bac
 .hero .stamp{mix-blend-mode:multiply;filter:drop-shadow(0 1px 0 rgba(0,0,0,.05));transform:rotate(1.2deg)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
 .chip{border:1.5px solid var(--ink);border-radius:99px;padding:.25rem .75rem;font-size:.84rem;font-weight:600;background:#fff9}
-@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero .stamp{width:100%;max-width:420px;margin:0 auto}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* cards */
 .grid{display:grid;gap:1.2rem}
@@ -146,12 +149,13 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="LaoBan &amp; Co. home">
-      <img src="assets/laoban-stamp.jpg" alt="">
+      <img src="assets/laoban-logo.jpg" alt="" width="104" height="105">
       <div><strong>LaoBan &amp; Co.</strong><span>New Bay Area Insiders</span></div>
     </a>
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#how">How it works</a></li>
+      <li><a href="#blog">Blog</a></li>
       <li><a href="#route">Getting in</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -170,7 +174,7 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
       <h1>Landing in Shenzhen? Start with someone who actually lives here.</h1>
       <p class="lead">LaoBan &amp; Co. are New Bay Area Insiders: a local team that gets visitors, founders and companies in, settled and moving. Real people who live and work here, with a plain-spoken point of view and a bilingual team.</p>
       <div class="btn-row">
-        <button class="btn" data-cta="calendar" data-action="Book a strategy call (¥660 / $99, credited toward any service)">Book a strategy call</button>
+        <button class="btn" data-cta="calendar" data-action="Book a strategy call ($98, credited toward any service)">Book a strategy call</button>
         <button class="btn ghost" data-cta="whatsapp" data-action="Start a WhatsApp chat">Message us on WhatsApp</button>
       </div>
       <div class="chips" aria-label="Highlights">
@@ -179,7 +183,14 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
         <span class="chip">No factory-side commission, ever</span>
       </div>
     </div>
-    <img class="stamp" src="assets/laoban-stamp.jpg" alt="Illustrated stamp of a smiling, white-haired laoban in glasses holding a thermos, with a speech bubble" width="1000" height="1000">
+    <aside class="card start" style="box-shadow:6px 6px 0 var(--red)">
+      <span class="for">Start here</span>
+      <h3>Strategy Call</h3>
+      <div class="price">$98 <small>credited toward any service you book</small></div>
+      <ul><li>45 minutes with an Insider</li><li>Your route, budget and next steps in writing</li><li>Keep the plan, booked or not</li></ul>
+      <button class="btn" data-cta="calendar" data-action="Pick a time for your strategy call">Pick a time</button>
+      <p class="muted" style="font-size:.85rem;margin:.9rem 0 0">Or message us on <a href="#" data-cta="whatsapp" data-action="Start a WhatsApp chat">WhatsApp</a> or <a href="#" data-cta="wechat" data-action="Add us on WeChat">WeChat</a>.</p>
+    </aside>
   </div>
 </section>
 
@@ -208,13 +219,13 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
   <div class="wrap">
     <span class="eyebrow">Services</span>
     <h2>Pick the tier that matches where you are.</h2>
-    <p class="muted" style="max-width:46em">Prices are in RMB, with approximate USD at about ¥6.65 per $1. Nothing is paid on this site. We confirm scope and send an invoice after a message or a call.</p>
+    <p class="muted" style="max-width:46em">Prices are in USD. If you pay in RMB, we convert at the market rate on the day of the invoice. Nothing is paid on this site: we confirm scope, then send an invoice after a message or a call.</p>
     <div class="grid g3" style="margin-top:1.8rem">
 
       <article class="card">
         <span class="for">Visitor · Founder · Company</span>
         <h3>Strategy Call <span class="tag">Draft</span></h3>
-        <div class="price">¥660 <small>/ about $99</small></div>
+        <div class="price">$98</div>
         <div class="meta">45 minutes · video call · fee credited toward any booked service</div>
         <ul><li>Your goals, timeline and budget, in plain terms</li><li>The right entry route and visa path for your passport</li><li>A written next-steps list you keep, booked or not</li></ul>
         <button class="btn spacer" data-cta="calendar" data-action="Pick a time for your strategy call">Book strategy call</button>
@@ -223,7 +234,7 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
       <article class="card feature">
         <span class="for">Visitor</span>
         <h3>First Mile <span class="tag">Draft</span></h3>
-        <div class="price">¥2,600 <small>/ about $390</small></div>
+        <div class="price">$398</div>
         <div class="meta">Landing day + 7 days of WhatsApp support</div>
         <ul><li>Meet-up on arrival and a guided first day</li><li>Phone and payment apps working before you need them</li><li>Local transport, a short-stay base and a safe-eats list</li><li>7 days of WhatsApp support for anything that comes up</li></ul>
         <button class="btn spacer" data-cta="whatsapp" data-action="Reserve a First Mile landing">Reserve First Mile</button>
@@ -232,7 +243,7 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
       <article class="card">
         <span class="for">Founder</span>
         <h3>Sourcing Sprint <span class="tag">Price TBD</span></h3>
-        <div class="price">¥ — <small>scope and price being finalised</small></div>
+        <div class="price">$ — <small>scope and price being finalised</small></div>
         <div class="meta">Dates and duration set on your strategy call</div>
         <ul><li>Supplier shortlist matched to your product</li><li>Factory visits with an interpreter and an eye for red flags</li><li>Samples, quotes and quality-check planning</li><li>Buyer-paid and fully disclosed, no factory commission</li></ul>
         <button class="btn spacer" data-cta="calendar" data-action="Discuss a sourcing sprint">Discuss a sprint</button>
@@ -241,7 +252,7 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
       <article class="card">
         <span class="for">Founder</span>
         <h3>Founder Launchpad <span class="tag">Price TBD</span></h3>
-        <div class="price">¥ — <small>scope and price being finalised</small></div>
+        <div class="price">$ — <small>scope and price being finalised</small></div>
         <div class="meta">A guided first month on the ground</div>
         <ul><li>Landing plus sourcing plus setup on one plan</li><li>Introductions to vetted partners for housing, visas and accounting</li><li>Weekly check-in with your Insider</li></ul>
         <button class="btn spacer" data-cta="calendar" data-action="Ask about Founder Launchpad">Ask about Launchpad</button>
@@ -250,8 +261,8 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
       <article class="card">
         <span class="for">Company</span>
         <h3>Corporate Turnkey <span class="tag">Draft</span></h3>
-        <div class="price">¥40,000 <small>/ about $6,000 management fee</small></div>
-        <div class="meta">Plus ¥6,000 / about $900 per month coordination · partner fees passed through at cost</div>
+        <div class="price">$6,000 <small>management fee</small></div>
+        <div class="meta">Plus $900 per month coordination · partner fees passed through at cost</div>
         <ul><li>Company setup coordinated end to end with licensed partners</li><li>Visas, translation, official fees and housing handled and itemised</li><li>Accounting billed by the partner directly to you</li></ul>
         <button class="btn spacer" data-cta="email" data-action="Request a corporate proposal">Request a proposal</button>
       </article>
@@ -335,8 +346,28 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- BLOG -->
+<section id="blog" class="tint">
+  <div class="wrap">
+    <span class="eyebrow">Blog</span>
+    <h2>Guides from people who live here.</h2>
+    <p class="muted" style="max-width:46em">Plain-spoken guides on landing, living and sourcing in Shenzhen. These are sample titles for the mock-up. The posts are not written yet.</p>
+    <div class="grid g2" style="margin-top:1.8rem">
+      <article class="card post"><span class="for">Neighborhoods</span><h3>2027 Shenzhen Neighborhood Guide: What to Skip &amp; Not Miss</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Landing</span><h3>Onboard Yourself to Life in China in 30 Minutes: The Bare Essentials</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Apps</span><h3>Chinese App Equivalents: What's the FB Marketplace of China?</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Food</span><h3>Shenzhen's Best Bites</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Getting in</span><h3>Hong Kong to Shenzhen by High-Speed Rail: A First-Timer's Step-by-Step</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Sourcing</span><h3>Sourcing in Shenzhen: Seven Red Flags to Spot Before You Wire a Deposit</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Money</span><h3>Setting Up WeChat Pay and Alipay as a Foreigner: What Works Right Now</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+      <article class="card post"><span class="for">Setting up</span><h3>Opening a Company in Shenzhen: The Real Costs and Timeline</h3><div class="meta">Sample title · coming soon</div><button class="btn ghost small spacer" data-cta="blog" data-action="Read this post">Read the guide →</button></article>
+    </div>
+    <div class="btn-row"><button class="btn" data-cta="newsletter" data-action="Get new posts by email">Get new posts by email</button><button class="btn ghost" data-cta="blog" data-action="Browse all posts">Browse all posts</button></div>
+  </div>
+</section>
+
 <!-- FOLLOW -->
-<section id="follow" class="tint">
+<section id="follow">
   <div class="wrap">
     <span class="eyebrow">Follow along</span>
     <h2>See how Shenzhen really works.</h2>
@@ -351,7 +382,7 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
 </section>
 
 <!-- FAQ -->
-<section id="faq">
+<section id="faq" class="tint">
   <div class="wrap" style="max-width:820px">
     <span class="eyebrow">FAQ</span>
     <h2>Questions people ask first.</h2>
@@ -359,13 +390,13 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
     <details><summary>Is the call fee credited?</summary><p>Yes. If you book a service afterwards, the strategy call fee is credited toward it.</p></details>
     <details><summary>Do you take commissions from factories?</summary><p>No. We never take factory-side commission. You pay us directly, and any partner fees are itemised and disclosed.</p></details>
     <details><summary>Can I pay on this website?</summary><p>No. This site takes no payments and has no sign-in. We confirm scope by message or call, then send an invoice.</p></details>
-    <details><summary>Why are prices in RMB?</summary><p>Our costs are in RMB, so we anchor prices there. USD amounts are approximate and reviewed regularly.</p></details>
+    <details><summary>Can I pay in RMB?</summary><p>Prices are listed in USD. If you would rather pay in RMB, we convert at the market rate on the day of the invoice.</p></details>
     <details><summary>Which languages do you work in?</summary><p>English and Mandarin.</p></details>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="tint">
+<section id="contact">
   <div class="wrap contact-grid">
     <div>
       <span class="eyebrow">Contact</span>
@@ -421,8 +452,11 @@ const CONFIG = {
   instagram: { url:"", label:"our Instagram profile",             next:"The profile opens in a new tab." },
   youtube:   { url:"", label:"our YouTube channel",               next:"The channel opens in a new tab." },
   linkedin:  { url:"", label:"our LinkedIn page",                 next:"The page opens in a new tab." },
+  blog:      { url:"", label:"the blog post", next:"The full article opens, with a button to book a strategy call at the end." },
+  newsletter:{ url:"", label:"the email sign-up form", next:"You enter your email and get new posts in your inbox. No spam." },
   checklist: { url:"", label:"the free landing checklist (PDF)",  next:"You enter your email and the checklist arrives in your inbox." }
 };
+const hdr=document.querySelector('header.top');const onScroll=()=>hdr.classList.toggle('compact',window.scrollY>60);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const toast=document.getElementById('toast');let tt;
 function say(title,body,next){
   toast.innerHTML='<b>Demo · '+title+'</b>'+body+(next?'<small>On the live site: '+next+'</small>':'');
