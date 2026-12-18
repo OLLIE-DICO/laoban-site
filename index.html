@@ -71,6 +71,9 @@ header.top.compact .brand strong{font-size:1.15rem}
 .chip{border:1.5px solid var(--ink);border-radius:99px;padding:.25rem .75rem;font-size:.84rem;font-weight:600;background:#fff9}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 
+.banner-img{margin-top:clamp(2rem,4vw,3rem)}
+.banner-img img{width:100%;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);aspect-ratio:1140/415;object-fit:cover}
+@media(max-width:640px){.banner-img img{aspect-ratio:3/2;box-shadow:4px 4px 0 var(--ink)}}
 /* cards */
 .grid{display:grid;gap:1.2rem}
 .g3{grid-template-columns:repeat(3,1fr)}
@@ -191,6 +194,9 @@ footer .links{display:flex;gap:1.2rem;flex-wrap:wrap}
       <button class="btn" data-cta="calendar" data-action="Pick a time for your strategy call">Pick a time</button>
       <p class="muted" style="font-size:.85rem;margin:.9rem 0 0">Or message us on <a href="#" data-cta="whatsapp" data-action="Start a WhatsApp chat">WhatsApp</a> or <a href="#" data-cta="wechat" data-action="Add us on WeChat">WeChat</a>.</p>
     </aside>
+  </div>
+  <div class="wrap banner-img">
+    <img src="assets/gba-banner.jpg" alt="Skylines and landmarks of four Greater Bay Area cities, including a river city, Hong Kong harbour, a Macau church facade and Shenzhen's tallest towers at night" width="1140" height="415">
   </div>
 </section>
 
